@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>数据可视化</title>
+    <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@5.4.2/dist/echarts.min.js"></script>
+    <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@5.4.2/dist/extension/dataTool.min.js"></script>
+    <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@5.4.2/dist/echarts.js"></script>
+    <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts-stat@latest/dist/ecStat.min.js"></script>
+    <script src="../Scripts/jquery-3.4.1.js"></script>
+    <script src="../Scripts/jquery-3.4.1.min.js"></script>
+</head>
+<body>
+
+    
+    <!-- 为ECharts准备一个具备大小（宽高）的Dom -->
+    <div id="main" style="width: 1200px;height:600px;"></div>
+    <script type="text/javascript">
+        var objsx = [];
+        var objsy = [];
+        $.ajax({
+            type: "post",
+            async: false,
+            url: "GetCharts",
+            data: {},
+            dataType: "json",
+            error: function (errorMsg) { alert(errorMsg); },
+            success: function (result) {
+                for (var i = 0; i < result.num.length; i++) {
+                    objsy[i] = JSON.parse(result.num[i]);//以特定的JSON的格式接收数字；
+                    objsx[i] = result.name[i];//以JSON的方式接收字符串
+                }
+                var myChart = echarts.init(document.getElementById('main'));
+                var option =
+                {
+                    title: {
+                        text: '青岛市单价最贵的8个小区'
+                    },
+                    tooltip: {},
+                    legend: {
+                        data: ['小区']
+                    },
+                    xAxis: {
+                        // data: objsx
+                        type: 'category',
+                        data: objsx
+                    },
+                    yAxis: {
+                        type: 'value'
+                    },
+                    series: [{
+                        name: '单价',
+                        type: 'bar',
+                        data: objsy
+                    }]
+                };
+                // 使用刚指定的配置项和数据显示图表。
+                myChart.setOption(option);
+            }
+        });
+    </script>
+</body>
+</html>
+
